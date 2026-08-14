@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f2f2f2;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Navigation Banner */
+        header {
+            background-color: #b91c1c;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        header p {
+            font-size: 12px;
+            margin-top: 3px;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        /* Food Items Grid Layout */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .food-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 12px;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        .food-card h3 {
+            font-size: 15px;
+            color: #111827;
+            margin: 10px 0 4px 0;
+            font-weight: bold;
+        }
+
+        .food-card .price {
+            font-size: 14px;
+            color: #b91c1c;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .food-card button {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 auto;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .food-card button:active {
+            background-color: #15803d;
+            transform: scale(0.95);
+        }
+
+        /* Billing Section Card */
+        .billing-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 20px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .billing-card h2 {
+            text-align: center;
+            color: #b91c1c;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* List display of selected items */
+        .selected-list-box {
+            background-color: #fafafa;
+            border-radius: 6px;
+            padding: 12px 20px;
+            min-height: 70px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #374151;
+        }
+
+        .selected-list-box ul {
+            list-style-type: disc;
+            padding-left: 15px;
+        }
+
+        .selected-list-box ul li {
+            margin-bottom: 4px;
+        }
+
+        /* Action Control Buttons */
+        .btn-action-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-action-group button {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-action-group button.clear-btn {
+            background-color: #b91c1c;
+        }
+
+        /* Printable Receipt/Bill Area */
+        .receipt-box {
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #111827;
+            background-color: #ffffff;
+            min-height: 140px;
+            white-space: pre-wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner -->
+    <header>
+        <h1>🍴 Siva Restaurant</h1>
+        <p>Fresh & Delicious Food</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Menu Items Cards Grid -->
+        <div class="menu-grid">
+            
+            <!-- Chicken Biryani -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300" alt="Chicken Biryani">
+                <h3>Chicken Biryani</h3>
+                <div class="price">₹200</div>
+                <button onclick="addItem('Chicken Biryani', 200)">Select</button>
+            </div>
+
+            <!-- Pizza -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300" alt="Pizza">
+                <h3>Pizza</h3>
+                <div class="price">₹180</div>
+                <button onclick="addItem('Pizza', 180)">Select</button>
+            </div>
+
+            <!-- Burger -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300" alt="Burger">
+                <h3>Burger</h3>
+                <div class="price">₹120</div>
+                <button onclick="addItem('Burger', 120)">Select</button>
+            </div>
+
+            <!-- Masala Dosa -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=300" alt="Masala Dosa">
+                <h3>Masala Dosa</h3>
+                <div class="price">₹90</div>
+                <button onclick="addItem('Masala Dosa', 90)">Select</button>
+            </div>
+
+            <!-- Fried Rice -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=300" alt="Fried Rice">
+                <h3>Fried Rice</h3>
+                <div class="price">₹150</div>
+                <button onclick="addItem('Fried Rice', 150)">Select</button>
+            </div>
+
+            <!-- Fresh Juice -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=300" alt="Fresh Juice">
+                <h3>Fresh Juice</h3>
+                <div class="price">₹60</div>
+                <button onclick="addItem('Fresh Juice', 60)">Select</button>
+            </div>
+
+        </div>
+
+        <!-- Selected Orders & Billing Display Block -->
+        <div class="billing-card">
+            <h2>Selected Orders</h2>
+
+            <!-- Dynamic Selected Items List -->
+            <div class="selected-list-box">
+                <ul id="selectedItemsList"></ul>
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-action-group">
+                <button onclick="calculateTotal()">Calculate Total</button>
+                <button class="clear-btn" onclick="clearAll()">Clear</button>
+            </div>
+
+            <!-- Printable Final Receipt -->
+            <div class="receipt-box" id="billReceipt"></div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Siva Restaurant
+    </footer>
+
+    <!-- Interactive Multi-Select Billing Script -->
+    <script>
+        let selectedItems = [];
+
+        function addItem(name, price) {
+            // Check if item is already added
+            const existingItem = selectedItems.find(item => item.name === name);
+
+            if (existingItem) {
+                // Increment quantity if already added
+                existingItem.quantity += 1;
+            } else {
+                // Add new item entry with quantity = 1
+                selectedItems.push({ name: name, price: price, quantity: 1 });
+            }
+
+            renderSelectedList();
+        }
+
+        function renderSelectedList() {
+            const listContainer = document.getElementById("selectedItemsList");
+            listContainer.innerHTML = "";
+
+            selectedItems.forEach(item => {
+                const li = document.createElement("li");
+                const itemTotal = item.price * item.quantity;
+                
+                // Formats as: Pizza x 2 - ₹360 (or Pizza - ₹180 when count is 1)
+                if (item.quantity > 1) {
+                    li.textContent = `${item.name} x ${item.quantity} - ₹${itemTotal}`;
+                } else {
+                    li.textContent = `${item.name} - ₹${item.price}`;
+                }
+
+                listContainer.appendChild(li);
+            });
+        }
+
+        function calculateTotal() {
+            const receiptBox = document.getElementById("billReceipt");
+            
+            if (selectedItems.length === 0) {
+                receiptBox.textContent = "No items selected.";
+                return;
+            }
+
+            let grandTotal = 0;
+            let receiptText = "********* Restaurant Bill *********\n\n";
+
+            selectedItems.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                if (item.quantity > 1) {
+                    receiptText += `${item.name} x ${item.quantity} - ₹${itemTotal}\n`;
+                } else {
+                    receiptText += `${item.name} - ₹${item.price}\n`;
+                }
+                grandTotal += itemTotal;
+            });
+
+            receiptText += "-----------------------------------\n";
+            receiptText += `Total = ₹${grandTotal}`;
+
+            receiptBox.textContent = receiptText;
+        }
+
+        function clearAll() {
+            selectedItems = [];
+            document.getElementById("selectedItemsList").innerHTML = "";
+            document.getElementById("billReceipt").textContent = "";
+        }
+    </script>
+
+</body>
+</html>

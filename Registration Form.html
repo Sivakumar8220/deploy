@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            background-color: #add8e6; /* Light cyan/blue background */
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            text-decoration: underline;
+            margin-bottom: 30px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group label {
+            width: 150px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group textarea,
+        .form-group select {
+            padding: 3px 5px;
+            border: 1px solid #7f9db9;
+            font-size: 14px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 200px;
+        }
+
+        .form-group textarea {
+            width: 350px;
+            height: 60px;
+            resize: vertical;
+        }
+
+        .radio-group, .checkbox-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .radio-group label, .checkbox-group label {
+            width: auto;
+            font-weight: normal;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button-group button {
+            background-color: #e1e1e1;
+            border: 1px solid #707070;
+            padding: 3px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .button-group button:hover {
+            background-color: #d0d0d0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Registration Form</h1>
+
+    <div class="form-container">
+        <form id="regForm" onsubmit="handleSubmit(event)">
+            
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+
+            <!-- UserName -->
+            <div class="form-group">
+                <label for="userName">UserName</label>
+                <input type="text" id="userName" name="userName" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+
+            <!-- Address -->
+            <div class="form-group" style="align-items: flex-start;">
+                <label for="address" style="margin-top: 5px;">Address</label>
+                <textarea id="address" name="address"></textarea>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" value="dob" required>
+              
+            </div>
+
+            <!-- Sex -->
+            <div class="form-group">
+                <label>Sex</label>
+                <div class="radio-group">
+                    <input type="radio" id="male" name="sex" value="Male" checked>
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="sex" value="Female">
+                    <label for="female">Female</label>
+                </div>
+            </div>
+
+            <!-- Martial Status -->
+            <div class="form-group">
+                <label>Martial Status</label>
+                <div class="radio-group">
+                    <input type="radio" id="single" name="maritalStatus" value="Single" checked>
+                    <label for="single">Single</label>
+                    <input type="radio" id="married" name="maritalStatus" value="Married">
+                    <label for="married">Married</label>
+                </div>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="form-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="text" id="mobile" name="mobile">
+            </div>
+
+            <!-- Branch -->
+            <div class="form-group">
+                <label>Branch</label>
+                <div class="radio-group">
+                    <input type="radio" id="cse" name="branch" value="CSE" checked>
+                    <label for="cse">CSE</label>
+                    <input type="radio" id="it" name="branch" value="IT">
+                    <label for="it">IT</label>
+                    <input type="radio" id="ece" name="branch" value="ECE">
+                    <label for="ece">ECE</label>
+                    <input type="radio" id="eee" name="branch" value="EEE">
+                    <label for="eee">EEE</label>
+                    <input type="radio" id="mech" name="branch" value="MECH">
+                    <label for="mech">MECH</label>
+                </div>
+            </div>
+
+            <!-- Languages Known -->
+            <div class="form-group">
+                <label>Languages Known</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="english" name="language" value="English" >
+                    <label for="english">English</label>
+                    <input type="checkbox" id="telugu" name="language" value="Telugu">
+                    <label for="telugu">Telugu</label>
+                    <input type="checkbox" id="hindi" name="language" value="Hindi">
+                    <label for="hindi">Hindi</label>
+                    <input type="checkbox" id="kannada" name="language" value="Kannada">
+                    <label for="kannada">Kannada</label>
+                    <input type="checkbox" id="tamil" name="language" value="Tamil">
+                    <label for="tamil">Tamil</label>
+                </div>
+            </div>
+
+            <!-- Submit / Cancel Buttons -->
+            <div class="button-group">
+                <button type="submit">SUBMIT</button>
+                <button type="reset" onclick="handleCancel()">CANCEL</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const pass = document.getElementById('password').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if (pass !== confirmPass) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            alert("Registration Submitted Successfully!");
+        }
+
+        function handleCancel() {
+            if (confirm("Are you sure you want to clear the form?")) {
+                document.getElementById('regForm').reset();
+            }
+        }
+    </script>
+
+</body>
+</html>
